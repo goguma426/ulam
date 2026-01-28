@@ -1,0 +1,49 @@
+mode: POSITIONING # MAPPING or POSITIONING
+
+perform_io: true
+update_files: true
+
+positioning_load_all_chunks_at_startup: true
+positioning_load_active_chunks_as_clouds: true
+
+chunk_map_resolution: 0.2
+chunk_size: 64 # must be a power of two!!
+max_points_per_voxel: 10
+
+sliding_window_size: 15
+chunk_life: 300
+
+do_raytracing: false
+
+chunk_directory: /home/ubuntu/workspace/volume/chunks
+
+# lidar odometry parameters
+cloud_downsample_resolution: 0.05
+cloud_min_range: 3.0
+cloud_max_range: 60.0
+nn_search_radius: 0.1
+min_num_correspondences: 50
+convergence_epsilon: 0.001
+max_num_iterations: 4
+map_update_rot_threshold: 0.3
+map_update_trans_threshold: 0.3
+
+# transforms points in lidar frame to IMU frame
+# [x, y, z, roll, pitch, yaw] (rotations are in radians)
+# calculated from spires dataset
+# quaternion: [0.000644947, -0.001879371, -0.712962475, -0.701199373] (x, y, z, w)
+imu_to_lidar_extrinsics: [-0.00065171, -0.01551034, 0.08463266, 0.00177538, 0.00355528, 1.58743525]
+# IMU intrinsics calculated using Allen Variance ROS
+# from spires dataset
+accel_noise_density: 1.11002607647952406 # == accel_noise_sigma
+accel_random_walk: 0.00003390710627779767 # == accel_bias_randomwalk_sigma
+gyro_noise_density: 1.022632861789099884 # == gyro_noise_sigma
+gyro_random_walk: 0.000008252445860125436 # ==  gyro_bias_randomwalk_sigma
+# accel_noise_density: 0.001 # == accel_noise_sigma
+# accel_random_walk: 0.001 # == accel_bias_randomwalk_sigma
+# gyro_noise_density: 0.001 # == gyro_noise_sigma
+# gyro_random_walk: 0.001 # ==  gyro_bias_randomwalk_sigma
+imu_data_rate: 400 # hz
+
+# LiDAR intrinsics
+point_covariance: 0.01
