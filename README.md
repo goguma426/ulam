@@ -1,12 +1,14 @@
+### Mapping
 ![](resources/ulam-mapping-gif.gif)
+### Positioning
 ![](resources/ulam-positioning-gif.gif)
 
 # ulam
-Unified Localization And Mapping with 3D Laser Scanner and an Inertial Measurement Unit(IMU). <br>
+**Unified Localization And Mapping** with a 3D Laser Scanner and an Inertial Measurement Unit(IMU). <br>
 
 > ## IMPORTANT NOTE:
 > * `ulam` is currently in development stage. There is ample room for improvement in terms of computational efficiency, code quality and performance.
-> * They are on my table but won't come along for a short while.
+> * They are on my table but won't happen for a short while.
 
 # What is this?
 `ulam` is a 3D LiDAR mapping framework that is a collection of functional modules:
