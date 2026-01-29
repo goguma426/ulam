@@ -68,10 +68,10 @@ RUN . ${INSTALL_DIR_CORE}/setup.sh \
     && rm -rf ${BUILD_DIR_BASE}
 
 WORKDIR /home/ubuntu/workspace
-# ENTRYPOINT ["/home/ubuntu/workspace/entrypoint.sh"]
+ENTRYPOINT ["/home/ubuntu/workspace/entrypoint_builder.sh"]
 
 # ========= Runtime =========
 FROM base AS runtime
 
 WORKDIR /home/ubuntu/workspace
-# ENTRYPOINT ["/home/ubuntu/workspace/entrypoint.sh"]
+ENTRYPOINT ["/home/ubuntu/workspace/entrypoint.sh"]
